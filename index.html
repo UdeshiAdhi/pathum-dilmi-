@@ -7,9 +7,12 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
+
+    <!-- Global Floral Border Background -->
+    <div class="bg-floral-frame"></div>
 
     <!-- Fairy Lights -->
     <div class="fairy-bg">
@@ -21,41 +24,38 @@
     <!-- Falling Petals -->
     <div id="petals-container"></div>
 
-    <!-- SEAL SCREEN -->
+    <!-- ================= 1. ENVELOPE DOOR SEAL SCREEN ================= -->
     <div id="seal-screen">
-        <div class="floral-corner tl"></div>
-        <div class="floral-corner tr"></div>
-        <div class="floral-corner bl"></div>
-        <div class="floral-corner br"></div>
-        <div class="emboss-frame"></div>
-        <div class="envelope-flap-top"></div>
-        <div class="envelope-flap-bottom"></div>
+        <div class="envelope-doors" id="envelope-doors">
+            <div class="envelope-inside"></div>
+            <div class="door left"></div>
+            <div class="door right"></div>
 
-        <div class="seal-content">
-            <p class="invited-sub">YOU ARE INVITED TO THE WEDDING OF</p>
-            <h1 class="seal-names">
-                PATHUM
-                <span class="amp">&</span>
-                DILMI
-            </h1>
-            <p class="seal-date">11 . 03 . 2027</p>
+            <div class="seal-top-text" id="seal-text-top">
+                <p class="invited-sub">YOU ARE INVITED TO THE WEDDING OF</p>
+                <h1 class="seal-names">
+                    PATHUM
+                    <span class="amp">&</span>
+                    DILMI
+                </h1>
+            </div>
 
-            <div class="wax-seal-wrapper" onclick="openInvitation()">
+            <div class="seal-bottom-text" id="seal-text-bottom">
+                <p class="dear-guest" id="seal-guest-name">Dear Guest</p>
+                <p class="tap-text">TAP THE SEAL TO OPEN</p>
+            </div>
+
+            <div class="wax-seal-wrapper" id="wax-seal-btn" onclick="openInvitation()">
                 <div class="wax-seal">
                     <div class="wax-seal-inner">
                         <i class="fa-solid fa-leaf"></i>
                     </div>
                 </div>
             </div>
-
-            <div class="seal-bottom">
-                <p class="dear-guest" id="seal-guest-name">Dear Guest</p>
-                <p class="tap-text" onclick="openInvitation()">TAP TO BREAK THE SEAL</p>
-            </div>
         </div>
     </div>
 
-    <!-- MAIN APP -->
+    <!-- ================= MAIN APP ================= -->
     <div id="app" class="app-container">
 
         <header class="top-header">
@@ -271,6 +271,6 @@
         <source src="music.mp3" type="audio/mpeg">
     </audio>
 
-    <script src="script.js?v=6"></script>
+    <script src="script.js?v=10"></script>
 </body>
 </html>
