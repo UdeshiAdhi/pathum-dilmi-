@@ -41,13 +41,13 @@ function createPetals() {
 }
 createPetals();
 
-// ============ 3. ENVELOPE OPEN & SEAL BREAK ============
+// ============ 3. SEAL CLICK -> ENVELOPE OPEN ============
 let isOpened = false;
 function openInvitation() {
     if (isOpened) return;
     isOpened = true;
 
-    const doors = document.getElementById("envelope-doors");
+    const stage = document.getElementById("envelope-stage");
     const sealBtn = document.getElementById("wax-seal-btn");
     const textTop = document.getElementById("seal-text-top");
     const textBottom = document.getElementById("seal-text-bottom");
@@ -60,9 +60,9 @@ function openInvitation() {
     textBottom.style.opacity = "0";
 
     setTimeout(() => {
-        doors.classList.add("open");
+        stage.classList.add("opening");
         music.play().catch(() => {});
-    }, 250);
+    }, 300);
 
     setTimeout(() => {
         sealScreen.style.opacity = "0";
@@ -71,7 +71,7 @@ function openInvitation() {
             app.style.display = "block";
             window.scrollTo(0, 0);
         }, 700);
-    }, 1500);
+    }, 1400);
 }
 
 // ============ 4. COUNTDOWN ============
