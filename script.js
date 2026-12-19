@@ -17,13 +17,11 @@ function getGuestName() {
 
 const invitedGuestName = getGuestName();
 
-// Display on Seal Screen & Home Card
 document.getElementById("seal-guest-name").innerText = `Dear ${invitedGuestName}`;
 document.querySelectorAll(".guest-name-display").forEach(el => {
     el.innerText = `Dear ${invitedGuestName}`;
 });
 
-// Pre-fill RSVP Name
 document.getElementById("guest-name").value =
     invitedGuestName !== "Guest" ? invitedGuestName : "";
 
@@ -143,7 +141,6 @@ function submitRSVP() {
         return;
     }
 
-    // URL එකෙන් ආපු නම සහ Form එකේ නම දෙකම යවනවා
     const message =
 `*Wedding RSVP - Pathum & Dilmi*%0A%0A` +
 `💌 *Invited Guest:* ${encodeURIComponent(invitedGuestName)}%0A` +
