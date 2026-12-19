@@ -130,40 +130,39 @@
             </a>
         </section>
 
-        <!-- ================= 4. PHOTO GALLERY ================= -->
+        <!-- ================= 4. ADVANCED PHOTO GALLERY (Photos 5 Only) ================= -->
         <section id="gallery" class="section floral-section">
             <p class="gold-caps">MOMENTS WE TREASURE</p>
             <h2 class="section-heading">PHOTO GALLERY</h2>
             <div class="ornament-line"><span></span><i>✦</i><span></span></div>
 
-            <div class="gallery-masonry">
-                <!-- Left Column (Tall Arch Cards) -->
-                <div class="gallery-left">
-                    <div class="gallery-arch-card">
-                        <img src="gallery-1.jpg" alt="Gallery 1">
-                    </div>
-                    <div class="gallery-arch-card">
-                        <img src="gallery-4.jpg" alt="Gallery 4">
-                    </div>
+            <div class="adv-gallery">
+                <!-- Large Feature Arch -->
+                <div class="g-item g-large arch-shape" onclick="openLightbox(0)">
+                    <img src="gallery-2.jpg" alt="Moment 1">
+                    <div class="g-overlay"><i class="fa-solid fa-expand"></i></div>
                 </div>
 
-                <!-- Right Column (Rounded Square Cards) -->
-                <div class="gallery-right">
-                    <div class="gallery-sq-card">
-                        <img src="gallery-2.jpg" alt="Gallery 2">
-                    </div>
-                    <div class="gallery-sq-card">
-                        <img src="gallery-3.jpg" alt="Gallery 3">
-                    </div>
-                    <div class="gallery-sq-card">
-                        <img src="gallery-5.jpg" alt="Gallery 5">
-                    </div>
-                    <div class="gallery-sq-card">
-                        <img src="gallery-6.jpg" alt="Gallery 6">
-                    </div>
-                    <div class="gallery-sq-card">
-                        <img src="gallery-7.jpg" alt="Gallery 7">
-                    </div>
+                <!-- Two Small Arch -->
+                <div class="g-item arch-shape" onclick="openLightbox(1)">
+                    <img src="gallery-4.jpg" alt="Moment 2">
+                    <div class="g-overlay"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <div class="g-item arch-shape" onclick="openLightbox(2)">
+                    <img src="gallery-5.jpg" alt="Moment 3">
+                    <div class="g-overlay"><i class="fa-solid fa-expand"></i></div>
+                </div>
+
+                <!-- Wide Feature -->
+                <div class="g-item g-wide" onclick="openLightbox(3)">
+                    <img src="gallery-6.jpg" alt="Moment 4">
+                    <div class="g-overlay"><i class="fa-solid fa-expand"></i></div>
+                </div>
+
+                <!-- Full Width Arch -->
+                <div class="g-item g-full" onclick="openLightbox(4)">
+                    <img src="gallery-7.jpg" alt="Moment 5">
+                    <div class="g-overlay"><i class="fa-solid fa-expand"></i></div>
                 </div>
             </div>
         </section>
@@ -227,12 +226,10 @@
             </div>
         </section>
 
-        <!-- Floating Audio Button -->
         <div class="audio-float" onclick="toggleMusic()">
             <i class="fa-solid fa-volume-high" id="audio-icon"></i>
         </div>
 
-        <!-- Bottom Nav -->
         <nav class="bottom-nav">
             <a href="#home" class="nav-link active"><i class="fa-solid fa-house"></i><span>HOME</span></a>
             <a href="#details" class="nav-link"><i class="fa-regular fa-calendar"></i><span>DETAILS</span></a>
@@ -240,6 +237,14 @@
             <a href="#gallery" class="nav-link"><i class="fa-regular fa-image"></i><span>GALLERY</span></a>
             <a href="#location" class="nav-link"><i class="fa-solid fa-location-dot"></i><span>LOCATION</span></a>
         </nav>
+    </div>
+
+    <!-- ================= LIGHTBOX MODAL ================= -->
+    <div id="lightbox" class="lightbox">
+        <button class="lb-close" onclick="closeLightbox()">✕</button>
+        <button class="lb-prev" onclick="changeSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+        <img id="lb-img" src="" alt="Preview">
+        <button class="lb-next" onclick="changeSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
     </div>
 
     <audio id="bg-music" loop>
