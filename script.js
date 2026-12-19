@@ -1,35 +1,25 @@
-// ======================================================
-// ⚙️ CONFIG - WhatsApp Number (0717893590)
-// ======================================================
+// ============ CONFIG ============
 const WHATSAPP_NUMBER = "94717893590";
 
-// ======================================================
-// 1. URL GUEST NAME (?to=Name)
-// ======================================================
+// ============ 1. URL GUEST NAME ============
 function getGuestName() {
     const params = new URLSearchParams(window.location.search);
     const to = params.get("to");
-    if (to && to.trim() !== "") {
-        return decodeURIComponent(to).trim();
-    }
+    if (to && to.trim() !== "") return decodeURIComponent(to).trim();
     return "Guest";
 }
 
 const guestName = getGuestName();
-
 document.getElementById("seal-guest-name").innerText = `Dear ${guestName}`;
 document.querySelectorAll(".guest-name-display").forEach(el => {
     el.innerText = `Dear ${guestName}`;
 });
 document.getElementById("guest-name").value = guestName !== "Guest" ? guestName : "";
 
-// ======================================================
-// 2. FALLING FLOWER PETALS (මල් පෙති වැස්ස)
-// ======================================================
+// ============ 2. FALLING PETALS ============
 function createPetals() {
     const container = document.getElementById("petals-container");
     const totalPetals = 28;
-
     for (let i = 0; i < totalPetals; i++) {
         const petal = document.createElement("div");
         petal.classList.add("petal");
@@ -37,24 +27,21 @@ function createPetals() {
         if (i % 3 === 2) petal.classList.add("p3");
 
         const left = Math.random() * 100;
-        const duration = 7 + Math.random() * 8;      // 7s - 15s
+        const duration = 7 + Math.random() * 8;
         const delay = Math.random() * 10;
-        const size = 12 + Math.random() * 14;        // 12px - 26px
+        const size = 12 + Math.random() * 14;
 
         petal.style.left = `${left}vw`;
         petal.style.width = `${size}px`;
         petal.style.height = `${size}px`;
         petal.style.animationDuration = `${duration}s, ${2 + Math.random() * 2}s`;
         petal.style.animationDelay = `${delay}s, ${Math.random() * 2}s`;
-
         container.appendChild(petal);
     }
 }
 createPetals();
 
-// ======================================================
-// 3. SEAL BREAK & MUSIC
-// ======================================================
+// ============ 3. SEAL BREAK ============
 function openInvitation() {
     const seal = document.getElementById("seal-screen");
     const app = document.getElementById("app");
@@ -70,11 +57,8 @@ function openInvitation() {
     }, 650);
 }
 
-// ======================================================
-// 4. COUNTDOWN - 11 March 2027 10:21 AM
-// ======================================================
+// ============ 4. COUNTDOWN ============
 const targetDate = new Date("March 11, 2027 10:21:00").getTime();
-
 setInterval(() => {
     const now = new Date().getTime();
     const diff = targetDate - now;
@@ -91,14 +75,11 @@ setInterval(() => {
     document.getElementById("seconds").innerText = String(s).padStart(2, "0");
 }, 1000);
 
-// ======================================================
-// 5. MUSIC TOGGLE
-// ======================================================
+// ============ 5. MUSIC ============
 let playing = false;
 function toggleMusic() {
     const music = document.getElementById("bg-music");
     const icon = document.getElementById("audio-icon");
-
     if (playing) {
         music.pause();
         icon.className = "fa-solid fa-volume-xmark";
@@ -110,9 +91,7 @@ function toggleMusic() {
     }
 }
 
-// ======================================================
-// 6. SAVE OUR DATE (.ics)
-// ======================================================
+// ============ 6. SAVE DATE ============
 function addToCalendar(e) {
     e.preventDefault();
     const ics = `BEGIN:VCALENDAR
@@ -134,16 +113,13 @@ END:VCALENDAR`;
     a.click();
 }
 
-// ======================================================
-// 7. RSVP PAGE
-// ======================================================
+// ============ 7. RSVP ============
 let attendStatus = "Joyfully Accept";
 let guestCount = 1;
 
 function selectAttend(val) {
     const yesBox = document.getElementById("attend-yes");
     const noBox = document.getElementById("attend-no");
-
     if (val === "yes") {
         yesBox.classList.add("active");
         noBox.classList.remove("active");
@@ -162,62 +138,43 @@ function changeGuests(delta) {
 
 function submitRSVP() {
     const name = document.getElementById("guest-name").value.trim();
-
     if (!name) {
         alert("Please enter your full name");
         return;
     }
-
     const message =
 `*Wedding RSVP - Pathum & Dilmi*%0A%0A` +
 `👤 Name: ${encodeURIComponent(name)}%0A` +
 `💌 Response: ${encodeURIComponent(attendStatus)}%0A` +
 `👥 Guests: ${guestCount}`;
-
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
 }
 
-// ======================================================
-// 8. LIGHTBOX PREVIEW
-// ======================================================
+// ============ 8. LIGHTBOX ============
 function openLightbox(src) {
-    const lb = document.getElementById("lightbox");
-    const img = document.getElementById("lightbox-img");
-    img.src = src;
-    lb.style.display = "flex";
+    document.getElementById("lightbox-img").src = src;
+    document.getElementById("lightbox").style.display = "flex";
 }
-
 function closeLightbox(e) {
     if (e.target.id === "lightbox" || e.target.classList.contains("lightbox-close")) {
         document.getElementById("lightbox").style.display = "none";
     }
 }
-
-// Close lightbox with ESC key
 document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-        document.getElementById("lightbox").style.display = "none";
-    }
+    if (e.key === "Escape") document.getElementById("lightbox").style.display = "none";
 });
 
-// ======================================================
-// 9. ACTIVE NAV HIGHLIGHT
-// ======================================================
+// ============ 9. ACTIVE NAV ============
 const sections = document.querySelectorAll("section");
 const navLinks = document.querySelectorAll(".bottom-nav a[href^='#']");
 
 window.addEventListener("scroll", () => {
     let current = "";
     sections.forEach(sec => {
-        if (scrollY >= sec.offsetTop - 160) {
-            current = sec.getAttribute("id");
-        }
+        if (scrollY >= sec.offsetTop - 160) current = sec.getAttribute("id");
     });
-
     navLinks.forEach(link => {
         link.classList.remove("active");
-        if (link.getAttribute("href") === `#${current}`) {
-            link.classList.add("active");
-        }
+        if (link.getAttribute("href") === `#${current}`) link.classList.add("active");
     });
 });
