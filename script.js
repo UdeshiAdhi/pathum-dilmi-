@@ -24,7 +24,36 @@ document.querySelectorAll(".guest-name-display").forEach(el => {
 document.getElementById("guest-name").value = guestName !== "Guest" ? guestName : "";
 
 // ======================================================
-// 2. SEAL BREAK & MUSIC
+// 2. FALLING FLOWER PETALS (මල් පෙති වැස්ස)
+// ======================================================
+function createPetals() {
+    const container = document.getElementById("petals-container");
+    const totalPetals = 28;
+
+    for (let i = 0; i < totalPetals; i++) {
+        const petal = document.createElement("div");
+        petal.classList.add("petal");
+        if (i % 3 === 1) petal.classList.add("p2");
+        if (i % 3 === 2) petal.classList.add("p3");
+
+        const left = Math.random() * 100;
+        const duration = 7 + Math.random() * 8;      // 7s - 15s
+        const delay = Math.random() * 10;
+        const size = 12 + Math.random() * 14;        // 12px - 26px
+
+        petal.style.left = `${left}vw`;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size}px`;
+        petal.style.animationDuration = `${duration}s, ${2 + Math.random() * 2}s`;
+        petal.style.animationDelay = `${delay}s, ${Math.random() * 2}s`;
+
+        container.appendChild(petal);
+    }
+}
+createPetals();
+
+// ======================================================
+// 3. SEAL BREAK & MUSIC
 // ======================================================
 function openInvitation() {
     const seal = document.getElementById("seal-screen");
@@ -42,7 +71,7 @@ function openInvitation() {
 }
 
 // ======================================================
-// 3. COUNTDOWN - 11 March 2027 10:21 AM
+// 4. COUNTDOWN - 11 March 2027 10:21 AM
 // ======================================================
 const targetDate = new Date("March 11, 2027 10:21:00").getTime();
 
@@ -63,7 +92,7 @@ setInterval(() => {
 }, 1000);
 
 // ======================================================
-// 4. MUSIC TOGGLE
+// 5. MUSIC TOGGLE
 // ======================================================
 let playing = false;
 function toggleMusic() {
@@ -82,7 +111,7 @@ function toggleMusic() {
 }
 
 // ======================================================
-// 5. SAVE OUR DATE (.ics)
+// 6. SAVE OUR DATE (.ics)
 // ======================================================
 function addToCalendar(e) {
     e.preventDefault();
@@ -106,7 +135,7 @@ END:VCALENDAR`;
 }
 
 // ======================================================
-// 6. RSVP PAGE
+// 7. RSVP PAGE
 // ======================================================
 let attendStatus = "Joyfully Accept";
 let guestCount = 1;
@@ -149,7 +178,30 @@ function submitRSVP() {
 }
 
 // ======================================================
-// 7. ACTIVE NAV HIGHLIGHT
+// 8. LIGHTBOX PREVIEW
+// ======================================================
+function openLightbox(src) {
+    const lb = document.getElementById("lightbox");
+    const img = document.getElementById("lightbox-img");
+    img.src = src;
+    lb.style.display = "flex";
+}
+
+function closeLightbox(e) {
+    if (e.target.id === "lightbox" || e.target.classList.contains("lightbox-close")) {
+        document.getElementById("lightbox").style.display = "none";
+    }
+}
+
+// Close lightbox with ESC key
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        document.getElementById("lightbox").style.display = "none";
+    }
+});
+
+// ======================================================
+// 9. ACTIVE NAV HIGHLIGHT
 // ======================================================
 const sections = document.querySelectorAll("section");
 const navLinks = document.querySelectorAll(".bottom-nav a[href^='#']");
