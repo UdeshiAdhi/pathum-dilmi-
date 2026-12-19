@@ -17,7 +17,7 @@
         <div class="floral-corner top-right"></div>
         <div class="floral-corner bottom-left"></div>
         <div class="floral-corner bottom-right"></div>
-
+        <div class="emboss-frame"></div>
         <div class="envelope-flap-top"></div>
         <div class="envelope-flap-bottom"></div>
 
@@ -54,11 +54,13 @@
 
         <!-- ================= 2. HOME ================= -->
         <section id="home" class="section floral-section">
-            <div class="hero-arch-card">
-                <img src="hero.jpg" alt="Pathum & Dilmi">
+            <div class="diecut-card hero-card">
+                <div class="hero-arch-card">
+                    <img src="hero.jpg" alt="Pathum & Dilmi">
+                </div>
             </div>
 
-            <div class="invite-paper-card">
+            <div class="diecut-card invite-paper-card">
                 <p class="dear-guest guest-name-display">Dear Guest</p>
                 <p class="together-with">TOGETHER WITH THEIR<br>FAMILIES</p>
 
@@ -74,7 +76,7 @@
 
                 <p class="joyfully-text">joyfully invite you to<br>celebrate their marriage</p>
 
-                <div class="ornament-line"><span></span><i>◇</i><span></span></div>
+                <div class="ornament-line"><span></span><i>❀</i><span></span></div>
 
                 <p class="wedding-date-full">THURSDAY, 11 MARCH 2027</p>
                 <p class="wedding-venue-mini">10:21 AM · HOTEL RELIDIYA<br>PINNAWALA</p>
@@ -83,7 +85,7 @@
 
         <!-- ================= 3. DETAILS & COUNTDOWN ================= -->
         <section id="details" class="section floral-section">
-            <div class="countdown-card">
+            <div class="diecut-card countdown-card">
                 <p class="script-we">We are getting</p>
                 <h3 class="married-heading">MARRIED</h3>
                 <div class="ornament-line"><span></span><i>✦</i><span></span></div>
@@ -102,7 +104,7 @@
             <h2 class="section-heading">THE CELEBRATION</h2>
             <div class="ornament-line"><span></span><i>✦</i><span></span></div>
 
-            <div class="arch-event-card">
+            <div class="diecut-card arch-event-card">
                 <div class="icon-circle"><i class="fa-solid fa-ring"></i></div>
                 <h3 class="event-name">PORUWA CEREMONY</h3>
                 <p class="event-time">10:21 AM</p>
@@ -110,7 +112,7 @@
                 <p class="event-place">Hotel Relidiya, Pinnawala</p>
             </div>
 
-            <div class="arch-event-card">
+            <div class="diecut-card arch-event-card">
                 <div class="icon-circle"><i class="fa-solid fa-champagne-glasses"></i></div>
                 <h3 class="event-name">RECEPTION BEGINS</h3>
                 <p class="event-time">12:30 PM</p>
@@ -130,39 +132,23 @@
             </a>
         </section>
 
-        <!-- ================= 4. ADVANCED PHOTO GALLERY (Photos 5 Only) ================= -->
+        <!-- ================= 4. PHOTO GALLERY ================= -->
         <section id="gallery" class="section floral-section">
             <p class="gold-caps">MOMENTS WE TREASURE</p>
             <h2 class="section-heading">PHOTO GALLERY</h2>
             <div class="ornament-line"><span></span><i>✦</i><span></span></div>
 
-            <div class="adv-gallery">
-                <!-- Left Column: Tall Arch Photos (Natural Fit, No Crop) -->
-                <div class="gallery-col-left">
-                    <div class="g-item arch-shape" onclick="openLightbox(0)">
-                        <img src="gallery-2.jpg" alt="Moment 1">
-                        <div class="g-overlay"><i class="fa-solid fa-expand"></i></div>
-                    </div>
-                    <div class="g-item arch-shape" onclick="openLightbox(1)">
-                        <img src="gallery-4.jpg" alt="Moment 2">
-                        <div class="g-overlay"><i class="fa-solid fa-expand"></i></div>
-                    </div>
+            <div class="gallery-masonry">
+                <div class="gallery-left">
+                    <div class="gallery-arch-card"><img src="gallery-1.jpg" alt="Gallery 1"></div>
+                    <div class="gallery-arch-card"><img src="gallery-4.jpg" alt="Gallery 4"></div>
                 </div>
-
-                <!-- Right Column: Rounded Square Photos -->
-                <div class="gallery-col-right">
-                    <div class="g-item sq-shape" onclick="openLightbox(2)">
-                        <img src="gallery-5.jpg" alt="Moment 3">
-                        <div class="g-overlay"><i class="fa-solid fa-expand"></i></div>
-                    </div>
-                    <div class="g-item sq-shape" onclick="openLightbox(3)">
-                        <img src="gallery-6.jpg" alt="Moment 4">
-                        <div class="g-overlay"><i class="fa-solid fa-expand"></i></div>
-                    </div>
-                    <div class="g-item sq-shape" onclick="openLightbox(4)">
-                        <img src="gallery-7.jpg" alt="Moment 5">
-                        <div class="g-overlay"><i class="fa-solid fa-expand"></i></div>
-                    </div>
+                <div class="gallery-right">
+                    <div class="gallery-sq-card"><img src="gallery-2.jpg" alt="Gallery 2"></div>
+                    <div class="gallery-sq-card"><img src="gallery-3.jpg" alt="Gallery 3"></div>
+                    <div class="gallery-sq-card"><img src="gallery-5.jpg" alt="Gallery 5"></div>
+                    <div class="gallery-sq-card"><img src="gallery-6.jpg" alt="Gallery 6"></div>
+                    <div class="gallery-sq-card"><img src="gallery-7.jpg" alt="Gallery 7"></div>
                 </div>
             </div>
         </section>
@@ -175,9 +161,9 @@
                 It would mean so much to have you with us. Please let us know if you can join the celebration.
             </p>
 
-            <div class="rsvp-arch-card">
+            <div class="diecut-card rsvp-arch-card">
                 <label class="rsvp-label">FULL NAME</label>
-                <input type="text" id="guest-name" class="rsvp-input" placeholder="Your Full Name">
+                <input type="text" id="guest-name" class="rsvp-input compact-input" placeholder="Your Full Name">
 
                 <label class="rsvp-label">WILL YOU ATTEND?</label>
                 <div class="attend-row">
@@ -208,7 +194,7 @@
             <h2 class="section-heading">THE VENUE</h2>
             <div class="ornament-line"><span></span><i>✦</i><span></span></div>
 
-            <div class="venue-card">
+            <div class="diecut-card venue-card">
                 <div class="icon-circle"><i class="fa-solid fa-location-dot"></i></div>
                 <p class="script-sub">Poruwa Ceremony & Reception</p>
                 <h3 class="venue-title">HOTEL RELIDIYA<br>PINNAWALA</h3>
@@ -226,10 +212,30 @@
             </div>
         </section>
 
+        <!-- ================= 7. BLESSING SECTION (අලුත්) ================= -->
+        <section id="blessing" class="section floral-section blessing-section">
+            <div class="diecut-card blessing-card">
+                <div class="blessing-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <p class="gold-caps">SAVE THE DATE</p>
+                <h2 class="blessing-heading">COME & JOIN<br><span>OUR NEW BEGINNING</span></h2>
+                <div class="ornament-line"><span></span><i>❀</i><span></span></div>
+                <p class="blessing-text">
+                    Your presence is the greatest gift we could ask for. 
+                    Come celebrate with us, share our joy, and bless our future 
+                    as we begin this beautiful journey together.
+                </p>
+                <p class="blessing-signature">With Love,<br>Pathum & Dilmi</p>
+            </div>
+        </section>
+
+        <!-- Floating Audio Button -->
         <div class="audio-float" onclick="toggleMusic()">
             <i class="fa-solid fa-volume-high" id="audio-icon"></i>
         </div>
 
+        <!-- Bottom Nav -->
         <nav class="bottom-nav">
             <a href="#home" class="nav-link active"><i class="fa-solid fa-house"></i><span>HOME</span></a>
             <a href="#details" class="nav-link"><i class="fa-regular fa-calendar"></i><span>DETAILS</span></a>
@@ -237,14 +243,6 @@
             <a href="#gallery" class="nav-link"><i class="fa-regular fa-image"></i><span>GALLERY</span></a>
             <a href="#location" class="nav-link"><i class="fa-solid fa-location-dot"></i><span>LOCATION</span></a>
         </nav>
-    </div>
-
-    <!-- ================= LIGHTBOX MODAL ================= -->
-    <div id="lightbox" class="lightbox">
-        <button class="lb-close" onclick="closeLightbox()">✕</button>
-        <button class="lb-prev" onclick="changeSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
-        <img id="lb-img" src="" alt="Preview">
-        <button class="lb-next" onclick="changeSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
     </div>
 
     <audio id="bg-music" loop>
