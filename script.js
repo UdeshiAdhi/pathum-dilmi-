@@ -19,7 +19,7 @@ document.getElementById("guest-name").value = guestName !== "Guest" ? guestName 
 // ============ 2. FALLING PETALS ============
 function createPetals() {
     const container = document.getElementById("petals-container");
-    const totalPetals = 28;
+    const totalPetals = 24;
     for (let i = 0; i < totalPetals; i++) {
         const petal = document.createElement("div");
         petal.classList.add("petal");
@@ -29,7 +29,7 @@ function createPetals() {
         const left = Math.random() * 100;
         const duration = 7 + Math.random() * 8;
         const delay = Math.random() * 10;
-        const size = 12 + Math.random() * 14;
+        const size = 12 + Math.random() * 13;
 
         petal.style.left = `${left}vw`;
         petal.style.width = `${size}px`;
@@ -41,13 +41,13 @@ function createPetals() {
 }
 createPetals();
 
-// ============ 3. ENVELOPE DOOR OPEN ANIMATION ============
+// ============ 3. SEAL CLICK -> SINGLE IMAGE ZOOM OPEN ============
 let isOpened = false;
 function openInvitation() {
     if (isOpened) return;
     isOpened = true;
 
-    const doors = document.getElementById("envelope-doors");
+    const stage = document.getElementById("envelope-stage");
     const sealBtn = document.getElementById("wax-seal-btn");
     const textTop = document.getElementById("seal-text-top");
     const textBottom = document.getElementById("seal-text-bottom");
@@ -60,7 +60,7 @@ function openInvitation() {
     textBottom.style.opacity = "0";
 
     setTimeout(() => {
-        doors.classList.add("open");
+        stage.classList.add("opening");
         music.play().catch(() => {});
     }, 250);
 
