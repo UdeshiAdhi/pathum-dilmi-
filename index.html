@@ -8,7 +8,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=13">
+    <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
@@ -28,10 +28,8 @@
     <!-- ================= 1. SINGLE IMAGE ENVELOPE SEAL SCREEN ================= -->
     <div id="seal-screen">
         <div class="envelope-stage" id="envelope-stage">
-            <!-- Single Envelope Photo (No split) -->
             <img src="envelope.jpg" alt="Wedding Envelope" class="envelope-photo" id="envelope-photo">
 
-            <!-- Top Text -->
             <div class="seal-top-text" id="seal-text-top">
                 <p class="invited-sub">YOU ARE INVITED TO THE WEDDING OF</p>
                 <h1 class="seal-names">
@@ -41,13 +39,11 @@
                 </h1>
             </div>
 
-            <!-- Bottom Text -->
             <div class="seal-bottom-text" id="seal-text-bottom">
                 <p class="dear-guest" id="seal-guest-name">Dear Guest</p>
                 <p class="tap-text">TAP THE SEAL TO OPEN</p>
             </div>
 
-            <!-- Wax Seal Button -->
             <div class="wax-seal-wrapper" id="wax-seal-btn" onclick="openInvitation()">
                 <div class="wax-seal">
                     <div class="wax-seal-inner">
@@ -61,7 +57,6 @@
     <!-- ================= MAIN APP ================= -->
     <div id="app" class="app-container">
 
-        <!-- Ash + Gold Header -->
         <header class="top-header">
             <span class="logo-v">P</span><span class="logo-amp">&</span><span class="logo-v">D</span>
         </header>
@@ -69,7 +64,6 @@
         <!-- HOME -->
         <section id="home" class="section floral-section">
             <div class="elegant-card invite-paper-card">
-                <!-- CIRCLE HERO IMAGE INSIDE CARD -->
                 <div class="hero-circle-wrap">
                     <div class="hero-circle">
                         <img src="hero.jpg" alt="Pathum & Dilmi" onclick="openLightbox(this.src)">
@@ -145,6 +139,24 @@
                 </div>
                 <div class="save-arrow"><i class="fa-solid fa-chevron-right"></i></div>
             </a>
+
+            <!-- CALL BRIDE & CALL GROOM -->
+            <div class="call-row">
+                <a href="tel:0756936401" class="call-btn bride-call">
+                    <i class="fa-solid fa-phone"></i>
+                    <div class="call-info">
+                        <span class="call-label">CALL BRIDE</span>
+                        <span class="call-number">075 693 6401</span>
+                    </div>
+                </a>
+                <a href="tel:0719085817" class="call-btn groom-call">
+                    <i class="fa-solid fa-phone"></i>
+                    <div class="call-info">
+                        <span class="call-label">CALL GROOM</span>
+                        <span class="call-number">071 908 5817</span>
+                    </div>
+                </a>
+            </div>
         </section>
 
         <!-- GALLERY -->
@@ -235,21 +247,27 @@
             </div>
         </section>
 
-        <!-- BLESSING -->
+        <!-- SAVE THE DATE + THANK YOU -->
         <section id="blessing" class="section floral-section blessing-section">
             <div class="elegant-card blessing-card">
                 <div class="blessing-icon">
                     <i class="fa-solid fa-heart"></i>
                 </div>
                 <p class="gold-caps">SAVE THE DATE</p>
-                <h2 class="blessing-heading">COME & JOIN<br><span>OUR NEW BEGINNING</span></h2>
+                <h2 class="blessing-heading">OUR NEW BEGINNING</h2>
                 <div class="ornament-line"><span></span><i>❖</i><span></span></div>
+
+                <div class="big-date">2027.03.11</div>
+
                 <p class="blessing-text">
                     Your presence is the greatest gift we could ask for. 
                     Come celebrate with us, share our joy, and bless our future 
                     as we begin this beautiful journey together.
                 </p>
                 <p class="blessing-signature">With Love,<br>Pathum & Dilmi</p>
+                <div class="thank-you-box">
+                    <span class="thank-you-text">THANK YOU</span>
+                </div>
             </div>
         </section>
 
@@ -257,7 +275,6 @@
             <i class="fa-solid fa-volume-high" id="audio-icon"></i>
         </div>
 
-        <!-- Ash + Gold Bottom Nav -->
         <nav class="bottom-nav">
             <a href="#home" class="nav-link active"><i class="fa-solid fa-house"></i><span>HOME</span></a>
             <a href="#details" class="nav-link"><i class="fa-regular fa-calendar"></i><span>DETAILS</span></a>
@@ -267,7 +284,6 @@
         </nav>
     </div>
 
-    <!-- LIGHTBOX -->
     <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
         <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
         <img id="lightbox-img" src="" alt="Preview">
@@ -277,6 +293,6 @@
         <source src="music.mp3" type="audio/mpeg">
     </audio>
 
-    <script src="script.js?v=13"></script>
+    <script src="script.js?v=15"></script>
 </body>
 </html>
