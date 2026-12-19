@@ -306,4 +306,223 @@ body {
     font-family: 'Cinzel', serif;
     font-size: 1.85rem;
     letter-spacing: 1.5px;
-    color:
+    color: var(--purple-deep);
+    margin: 6px 0 12px;
+}
+.rsvp-heading span { color: var(--gold); }
+
+.rsvp-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: #5a4d70;
+    line-height: 1.5;
+    max-width: 360px;
+    margin: 0 auto 24px;
+}
+
+.rsvp-arch-card {
+    border-radius: 180px 180px 24px 24px;
+    padding: 58px 22px 28px;
+    max-width: 390px;
+    margin: 0 auto;
+    text-align: left;
+}
+.rsvp-label {
+    display: block;
+    font-size: 0.66rem;
+    letter-spacing: 2.5px;
+    color: var(--purple);
+    margin: 14px 0 6px;
+    font-weight: 500;
+}
+.compact-input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #d7c8ee;
+    background: #faf7fe;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--purple-deep);
+    outline: none;
+    box-shadow: inset 2px 2px 5px rgba(160,130,200,0.12);
+}
+.compact-input:focus { border-color: var(--purple); }
+
+.attend-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.attend-box {
+    background: #faf7fe;
+    border: 1px solid #d7c8ee;
+    border-radius: 10px;
+    padding: 14px 8px;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--purple-deep);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    line-height: 1.3;
+    box-shadow: inset 2px 2px 5px rgba(160,130,200,0.1);
+}
+.attend-box.active {
+    background: #ede3fb;
+    border-color: var(--purple);
+    box-shadow: 0 0 0 2px rgba(123,94,167,0.25);
+    font-weight: 600;
+}
+
+.guest-counter {
+    display: flex; align-items: center; justify-content: center;
+    gap: 24px; margin: 10px 0 20px;
+}
+.guest-counter button {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid #d7c8ee; background: #faf7fe;
+    color: var(--purple-deep); font-size: 1.1rem; cursor: pointer;
+    box-shadow: 3px 3px 8px rgba(160,130,200,0.18);
+}
+.guest-counter span {
+    font-family: 'Cinzel', serif; font-size: 1.6rem;
+    font-weight: 600; color: var(--purple-deep);
+    min-width: 28px; text-align: center;
+}
+
+.send-reply-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--purple) 0%, var(--purple-deep) 100%);
+    color: #fff; border: none; border-radius: 30px; padding: 13px;
+    font-size: 0.78rem; letter-spacing: 2.5px; cursor: pointer;
+    display: flex; justify-content: center; align-items: center; gap: 10px;
+    box-shadow: 0 6px 18px rgba(90,67,128,0.3);
+}
+.send-reply-btn:hover { opacity: 0.92; }
+
+/* ================= 6. VENUE ================= */
+.venue-card {
+    border-radius: 150px 150px 22px 22px;
+    padding: 34px 20px 28px;
+    margin: 20px auto 14px;
+    max-width: 370px;
+}
+.script-sub { font-family: 'Great Vibes', cursive; font-size: 1.35rem; color: var(--gold); }
+.venue-title { font-family: 'Cinzel', serif; font-size: 1.15rem; letter-spacing: 1.5px; color: var(--purple-deep); margin: 6px 0; line-height: 1.4; }
+.venue-city { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: #6f6285; }
+.dark-pill-btn {
+    display: inline-block; margin-top: 14px;
+    background: var(--purple-deep); color: #fff;
+    padding: 11px 24px; border-radius: 30px;
+    font-size: 0.7rem; letter-spacing: 2px; text-decoration: none;
+    box-shadow: 0 5px 14px rgba(90,67,128,0.3);
+}
+.map-box {
+    position: relative; border-radius: 16px; overflow: hidden;
+    border: 2px solid #fff; box-shadow: 5px 5px 16px rgba(160,130,200,0.22);
+    max-width: 410px; margin: 0 auto;
+}
+.map-open-tag {
+    position: absolute; top: 10px; left: 10px;
+    background: #fff; padding: 6px 12px; border-radius: 8px;
+    font-size: 0.75rem; font-weight: 500; color: var(--purple);
+    text-decoration: none; z-index: 5;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* ================= 7. BLESSING SECTION ================= */
+.blessing-section {
+    padding-bottom: 50px;
+}
+
+.blessing-card {
+    padding: 42px 24px 36px;
+    border-radius: 30px 30px 30px 30px;
+    max-width: 400px;
+    margin: 0 auto;
+    position: relative;
+    background: linear-gradient(160deg, #ffffff 0%, #f3eafc 60%, #e8dff5 100%);
+    box-shadow: 
+        10px 10px 26px rgba(160,130,200,0.28),
+        -8px -8px 20px rgba(255,255,255,0.95),
+        inset 0 0 0 1.5px rgba(179,146,70,0.2);
+}
+
+.blessing-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, #fdfbff, #e8dff5);
+    border: 1.5px solid var(--gold-soft);
+    display: flex; justify-content: center; align-items: center;
+    margin: 0 auto 16px;
+    color: var(--purple);
+    font-size: 1.35rem;
+    box-shadow: 4px 4px 12px rgba(160,130,200,0.25), -3px -3px 8px rgba(255,255,255,0.95);
+}
+
+.blessing-heading {
+    font-family: 'Cinzel', serif;
+    font-size: 1.55rem;
+    letter-spacing: 1.5px;
+    color: var(--purple-deep);
+    line-height: 1.4;
+    margin: 6px 0;
+}
+.blessing-heading span {
+    color: var(--gold);
+    font-weight: 500;
+}
+
+.blessing-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: #4f4366;
+    line-height: 1.65;
+    margin: 14px 0 22px;
+    padding: 0 6px;
+}
+
+.blessing-signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    color: var(--purple);
+    line-height: 1.3;
+    margin-top: 10px;
+}
+
+/* ================= AUDIO & BOTTOM NAV ================= */
+.audio-float {
+    position: fixed; right: 18px; bottom: 88px;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--purple-deep); color: #fff;
+    border: 1.5px solid var(--gold-soft);
+    display: flex; justify-content: center; align-items: center;
+    cursor: pointer; z-index: 900;
+    box-shadow: 0 5px 15px rgba(90,67,128,0.35);
+}
+
+.bottom-nav {
+    position: fixed; bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 100%; max-width: 480px; height: 68px;
+    background: linear-gradient(180deg, #f3ecfc 0%, #e8dff5 100%);
+    border-top: 1px solid rgba(123,94,167,0.25);
+    display: flex; justify-content: space-around; align-items: center;
+    z-index: 1000;
+}
+.nav-link {
+    display: flex; flex-direction: column; align-items: center;
+    text-decoration: none; color: var(--purple-deep);
+    font-size: 0.62rem; letter-spacing: 1px; gap: 4px;
+    opacity: 0.75;
+}
+.nav-link.active, .nav-link:hover { opacity: 1; color: var(--gold); }
+.nav-link i { font-size: 1.2rem; }
+
+.nav-rsvp-center {
+    width: 54px; height: 54px; border-radius: 50%;
+    background: var(--purple-deep); color: #fff !important;
+    display: flex; justify-content: center; align-items: center;
+    margin-top: -32px;
+    border: 3px solid #f3ecfc;
+    box-shadow: 0 5px 12px rgba(90,67,128,0.3);
+    font-size: 1.25rem;
+    opacity: 1 !important;
+}
