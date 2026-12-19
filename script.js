@@ -41,20 +41,37 @@ function createPetals() {
 }
 createPetals();
 
-// ============ 3. SEAL BREAK ============
+// ============ 3. ENVELOPE OPEN & SEAL BREAK ============
+let isOpened = false;
 function openInvitation() {
-    const seal = document.getElementById("seal-screen");
+    if (isOpened) return;
+    isOpened = true;
+
+    const doors = document.getElementById("envelope-doors");
+    const sealBtn = document.getElementById("wax-seal-btn");
+    const textTop = document.getElementById("seal-text-top");
+    const textBottom = document.getElementById("seal-text-bottom");
+    const sealScreen = document.getElementById("seal-screen");
     const app = document.getElementById("app");
     const music = document.getElementById("bg-music");
 
-    seal.style.opacity = "0";
-    seal.style.transform = "scale(1.08)";
+    sealBtn.classList.add("hide-seal");
+    textTop.style.opacity = "0";
+    textBottom.style.opacity = "0";
 
     setTimeout(() => {
-        seal.style.display = "none";
-        app.style.display = "block";
+        doors.classList.add("open");
         music.play().catch(() => {});
-    }, 650);
+    }, 250);
+
+    setTimeout(() => {
+        sealScreen.style.opacity = "0";
+        setTimeout(() => {
+            sealScreen.style.display = "none";
+            app.style.display = "block";
+            window.scrollTo(0, 0);
+        }, 700);
+    }, 1500);
 }
 
 // ============ 4. COUNTDOWN ============
