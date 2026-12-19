@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,19 +7,21 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
-    <!-- ================= FAIRY LIGHTS + FALLING PETALS BACKGROUND ================= -->
+    <!-- Fairy Lights -->
     <div class="fairy-bg">
         <span></span><span></span><span></span><span></span><span></span>
         <span></span><span></span><span></span><span></span><span></span>
         <span></span><span></span><span></span><span></span><span></span>
     </div>
+
+    <!-- Falling Petals -->
     <div id="petals-container"></div>
 
-    <!-- ================= 1. ENVELOPE SEAL SCREEN ================= -->
+    <!-- SEAL SCREEN -->
     <div id="seal-screen">
         <div class="floral-corner tl"></div>
         <div class="floral-corner tr"></div>
@@ -53,14 +55,14 @@
         </div>
     </div>
 
-    <!-- ================= MAIN APP ================= -->
+    <!-- MAIN APP -->
     <div id="app" class="app-container">
 
         <header class="top-header">
             <span class="logo-v">P</span><span class="logo-amp">&</span><span class="logo-v">D</span>
         </header>
 
-        <!-- ================= 2. HOME ================= -->
+        <!-- HOME -->
         <section id="home" class="section floral-section">
             <div class="elegant-card hero-card">
                 <div class="hero-arch-card">
@@ -91,7 +93,7 @@
             </div>
         </section>
 
-        <!-- ================= 3. DETAILS & COUNTDOWN ================= -->
+        <!-- DETAILS -->
         <section id="details" class="section floral-section">
             <div class="elegant-card countdown-card">
                 <p class="script-we">We are getting</p>
@@ -140,7 +142,7 @@
             </a>
         </section>
 
-        <!-- ================= 4. PHOTO GALLERY ================= -->
+        <!-- GALLERY -->
         <section id="gallery" class="section floral-section">
             <p class="gold-caps">MOMENTS WE TREASURE</p>
             <h2 class="section-heading">PHOTO GALLERY</h2>
@@ -169,7 +171,7 @@
             </div>
         </section>
 
-        <!-- ================= 5. RSVP PAGE ================= -->
+        <!-- RSVP -->
         <section id="rsvp" class="section floral-section">
             <p class="gold-caps">KINDLY REPLY</p>
             <h2 class="rsvp-heading">WILL YOU <span>JOIN US</span></h2>
@@ -204,7 +206,7 @@
             </div>
         </section>
 
-        <!-- ================= 6. LOCATION ================= -->
+        <!-- LOCATION -->
         <section id="location" class="section floral-section">
             <p class="gold-caps">WHERE WE CELEBRATE</p>
             <h2 class="section-heading">THE VENUE</h2>
@@ -228,7 +230,7 @@
             </div>
         </section>
 
-        <!-- ================= 7. BLESSING SECTION ================= -->
+        <!-- BLESSING -->
         <section id="blessing" class="section floral-section blessing-section">
             <div class="elegant-card blessing-card">
                 <div class="blessing-icon">
@@ -259,7 +261,7 @@
         </nav>
     </div>
 
-    <!-- ================= LIGHTBOX POPUP ================= -->
+    <!-- LIGHTBOX -->
     <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
         <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
         <img id="lightbox-img" src="" alt="Preview">
@@ -269,6 +271,6 @@
         <source src="music.mp3" type="audio/mpeg">
     </audio>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=6"></script>
 </body>
 </html>
