@@ -7,7 +7,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -24,13 +24,13 @@
     <!-- Falling Petals -->
     <div id="petals-container"></div>
 
-    <!-- ================= 1. ENVELOPE DOOR SEAL SCREEN ================= -->
+    <!-- ================= 1. ENVELOPE SEAL SCREEN (SINGLE PHOTO) ================= -->
     <div id="seal-screen">
-        <div class="envelope-doors" id="envelope-doors">
-            <div class="envelope-inside"></div>
-            <div class="door left"></div>
-            <div class="door right"></div>
+        <div class="envelope-stage" id="envelope-stage">
+            <!-- Single Envelope Image -->
+            <img src="envelope.jpg" alt="Wedding Envelope" class="envelope-photo">
 
+            <!-- Top Text Inside Envelope -->
             <div class="seal-top-text" id="seal-text-top">
                 <p class="invited-sub">YOU ARE INVITED TO THE WEDDING OF</p>
                 <h1 class="seal-names">
@@ -40,11 +40,13 @@
                 </h1>
             </div>
 
+            <!-- Bottom Text Inside Envelope -->
             <div class="seal-bottom-text" id="seal-text-bottom">
                 <p class="dear-guest" id="seal-guest-name">Dear Guest</p>
                 <p class="tap-text">TAP THE SEAL TO OPEN</p>
             </div>
 
+            <!-- Wax Seal Button (Center) -->
             <div class="wax-seal-wrapper" id="wax-seal-btn" onclick="openInvitation()">
                 <div class="wax-seal">
                     <div class="wax-seal-inner">
@@ -271,6 +273,6 @@
         <source src="music.mp3" type="audio/mpeg">
     </audio>
 
-    <script src="script.js?v=10"></script>
+    <script src="script.js?v=11"></script>
 </body>
 </html>
