@@ -5,42 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pathum & Dilmi - Wedding Invitation</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Floating Petals & Sparkles -->
-    <div class="petals-container" id="petals"></div>
-    <div class="sparkles-container" id="sparkles"></div>
-
-    <!-- ================= SEAL SCREEN ================= -->
+    <!-- ================= 1. ENVELOPE SEAL SCREEN ================= -->
     <div id="seal-screen">
-        <div class="envelope-flap"></div>
-        <div class="seal-glow"></div>
+        <!-- Embossed Floral Corners (Pure CSS + SVG feel) -->
+        <div class="floral-corner top-left"></div>
+        <div class="floral-corner top-right"></div>
+        <div class="floral-corner bottom-left"></div>
+        <div class="floral-corner bottom-right"></div>
 
-        <div class="seal-top">
-            <p class="invited-sub">TOGETHER WITH THEIR FAMILIES</p>
+        <!-- Envelope Flap Lines -->
+        <div class="envelope-flap-top"></div>
+        <div class="envelope-flap-bottom"></div>
+
+        <div class="seal-content">
+            <p class="invited-sub">YOU ARE INVITED TO THE WEDDING OF</p>
             <h1 class="seal-names">
-                DILMI
-                <span>&</span>
                 PATHUM
+                <span class="amp">&</span>
+                DILMI
             </h1>
             <p class="seal-date">11 . 03 . 2027</p>
-        </div>
 
-        <div class="wax-seal-wrapper" onclick="openInvitation()">
-            <div class="wax-seal">
-                <i class="fa-solid fa-leaf"></i>
+            <div class="wax-seal-wrapper" onclick="openInvitation()">
+                <div class="wax-seal">
+                    <div class="wax-seal-inner">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                </div>
             </div>
-            <div class="seal-ring"></div>
-            <div class="seal-ring delay"></div>
-        </div>
 
-        <div class="seal-bottom">
-            <p class="dear-guest" id="seal-guest-name">Dear Guest</p>
-            <p class="tap-text" onclick="openInvitation()">TAP TO BREAK THE SEAL</p>
+            <div class="seal-bottom">
+                <p class="dear-guest" id="seal-guest-name">Dear Guest</p>
+                <p class="tap-text" onclick="openInvitation()">TAP TO BREAK THE SEAL</p>
+            </div>
         </div>
     </div>
 
@@ -48,35 +51,26 @@
     <div id="app" class="app-container">
 
         <header class="top-header">
-            <div class="logo-wrap">
-                <span class="logo-v">P</span>
-                <span class="logo-amp">&</span>
-                <span class="logo-v">D</span>
-            </div>
-            <div class="header-line"></div>
+            <span class="logo-v">P</span><span class="logo-amp">&</span><span class="logo-v">D</span>
         </header>
 
-        <!-- ================= HOME ================= -->
+        <!-- ================= 2. HOME ================= -->
         <section id="home" class="section floral-section">
-            <div class="hero-arch-card reveal">
-                <div class="hero-frame">
-                    <img src="hero.jpg" alt="Pathum & Dilmi" class="hero-img" onclick="openLightbox(this.src)">
-                    <div class="photo-shine"></div>
-                </div>
+            <div class="hero-arch-card">
+                <img src="hero.jpg" alt="Pathum & Dilmi">
             </div>
 
-            <div class="invite-paper-card glass reveal">
+            <div class="invite-paper-card">
                 <p class="dear-guest guest-name-display">Dear Guest</p>
-                <div class="gold-badge">WEDDING INVITATION</div>
                 <p class="together-with">TOGETHER WITH THEIR<br>FAMILIES</p>
 
-                <h2 class="couple-name gradient-text">DILMI</h2>
+                <h2 class="couple-name">DILMI</h2>
                 <p class="relation-label">DAUGHTER OF</p>
                 <p class="parents-text">Mr. & Mrs. Samarakoon</p>
 
-                <div class="heart-divider">❤</div>
+                <p class="and-script">and</p>
 
-                <h2 class="couple-name gradient-text">PATHUM</h2>
+                <h2 class="couple-name">PATHUM</h2>
                 <p class="relation-label">SON OF</p>
                 <p class="parents-text">Mr. & Mrs. Adhikari</p>
 
@@ -84,25 +78,25 @@
 
                 <div class="ornament-line"><span></span><i>◇</i><span></span></div>
 
-                <div class="date-pill">
-                    <p class="wedding-date-full">THURSDAY, 11 MARCH 2027</p>
-                    <p class="wedding-venue-mini">10:21 AM · HOTEL RELIDIYA<br>PINNAWALA</p>
-                </div>
+                <p class="wedding-date-full">THURSDAY, 11 MARCH 2027</p>
+                <p class="wedding-venue-mini">10:21 AM · HOTEL RELIDIYA<br>PINNAWALA</p>
             </div>
         </section>
 
-        <!-- ================= DETAILS ================= -->
+        <!-- ================= 3. DETAILS & COUNTDOWN ================= -->
         <section id="details" class="section floral-section">
-            <div class="countdown-card glass reveal">
+            <div class="countdown-card">
                 <p class="script-we">We are getting</p>
                 <h3 class="married-heading">MARRIED</h3>
                 <div class="ornament-line"><span></span><i>✦</i><span></span></div>
+
                 <div class="timer-grid">
                     <div class="timer-box"><div class="timer-num" id="days">00</div><div class="timer-line"></div><div class="timer-label">DAYS</div></div>
                     <div class="timer-box"><div class="timer-num" id="hours">00</div><div class="timer-line"></div><div class="timer-label">HOURS</div></div>
                     <div class="timer-box"><div class="timer-num" id="minutes">00</div><div class="timer-line"></div><div class="timer-label">MINUTES</div></div>
                     <div class="timer-box"><div class="timer-num" id="seconds">00</div><div class="timer-line"></div><div class="timer-label">SECONDS</div></div>
                 </div>
+
                 <p class="until-date">UNTIL THURSDAY, 11 MARCH 2027</p>
             </div>
 
@@ -110,7 +104,7 @@
             <h2 class="section-heading">THE CELEBRATION</h2>
             <div class="ornament-line"><span></span><i>✦</i><span></span></div>
 
-            <div class="arch-event-card glass reveal">
+            <div class="arch-event-card">
                 <div class="icon-circle"><i class="fa-solid fa-ring"></i></div>
                 <h3 class="event-name">PORUWA CEREMONY</h3>
                 <p class="event-time">10:21 AM</p>
@@ -118,7 +112,7 @@
                 <p class="event-place">Hotel Relidiya, Pinnawala</p>
             </div>
 
-            <div class="arch-event-card glass reveal">
+            <div class="arch-event-card">
                 <div class="icon-circle"><i class="fa-solid fa-champagne-glasses"></i></div>
                 <h3 class="event-name">RECEPTION BEGINS</h3>
                 <p class="event-time">12:30 PM</p>
@@ -126,65 +120,98 @@
                 <p class="event-place">Hotel Relidiya, Pinnawala</p>
             </div>
 
-            <a href="#" class="save-date-bar glass reveal" onclick="addToCalendar(event)">
+            <a href="#" class="save-date-bar" onclick="addToCalendar(event)">
                 <div class="save-left">
                     <div class="save-icon-circle"><i class="fa-regular fa-calendar-check"></i></div>
-                    <div><div class="save-title">Save Our Date</div><div class="save-sub">Add the wedding to your calendar</div></div>
+                    <div>
+                        <div class="save-title">Save Our Date</div>
+                        <div class="save-sub">Add the wedding to your calendar</div>
+                    </div>
                 </div>
                 <div class="save-arrow"><i class="fa-solid fa-chevron-right"></i></div>
             </a>
         </section>
 
-        <!-- ================= GALLERY (COMPACT, FULL PHOTO, NO CROP) ================= -->
+        <!-- ================= 4. PHOTO GALLERY (Screenshot 3 & 4) ================= -->
         <section id="gallery" class="section floral-section">
             <p class="gold-caps">MOMENTS WE TREASURE</p>
             <h2 class="section-heading">PHOTO GALLERY</h2>
             <div class="ornament-line"><span></span><i>✦</i><span></span></div>
-            <p class="gallery-hint">Tap a photo to view full size</p>
 
-            <div class="gallery-grid">
-                <div class="gallery-item reveal" onclick="openLightbox('gallery-1.jpg')">
-                    <img src="gallery-1.jpg" alt="Photo 1">
-                    <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
+            <div class="gallery-masonry">
+                <!-- Left Column (Tall Arch Cards) -->
+                <div class="gallery-left">
+                    <div class="gallery-arch-card">
+                        <img src="gallery-1.jpg" alt="Gallery 1">
+                    </div>
+                    <div class="gallery-arch-card">
+                        <img src="gallery-4.jpg" alt="Gallery 4">
+                    </div>
                 </div>
-                <div class="gallery-item reveal" onclick="openLightbox('gallery-2.jpg')">
-                    <img src="gallery-2.jpg" alt="Photo 2">
-                    <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
-                </div>
-                <div class="gallery-item reveal" onclick="openLightbox('gallery-3.jpg')">
-                    <img src="gallery-3.jpg" alt="Photo 3">
-                    <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
-                </div>
-                <div class="gallery-item reveal" onclick="openLightbox('gallery-4.jpg')">
-                    <img src="gallery-4.jpg" alt="Photo 4">
-                    <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
-                </div>
-                <div class="gallery-item reveal" onclick="openLightbox('gallery-5.jpg')">
-                    <img src="gallery-5.jpg" alt="Photo 5">
-                    <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
-                </div>
-                <div class="gallery-item reveal" onclick="openLightbox('gallery-6.jpg')">
-                    <img src="gallery-6.jpg" alt="Photo 6">
-                    <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
-                </div>
-                <div class="gallery-item reveal" onclick="openLightbox('gallery-7.jpg')">
-                    <img src="gallery-7.jpg" alt="Photo 7">
-                    <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
-                </div>
-                <div class="gallery-item reveal" onclick="openLightbox('hero.jpg')">
-                    <img src="hero.jpg" alt="Photo 8">
-                    <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
+
+                <!-- Right Column (Rounded Square Cards) -->
+                <div class="gallery-right">
+                    <div class="gallery-sq-card">
+                        <img src="gallery-2.jpg" alt="Gallery 2">
+                    </div>
+                    <div class="gallery-sq-card">
+                        <img src="gallery-3.jpg" alt="Gallery 3">
+                    </div>
+                    <div class="gallery-sq-card">
+                        <img src="gallery-5.jpg" alt="Gallery 5">
+                    </div>
+                    <div class="gallery-sq-card">
+                        <img src="gallery-6.jpg" alt="Gallery 6">
+                    </div>
+                    <div class="gallery-sq-card">
+                        <img src="gallery-7.jpg" alt="Gallery 7">
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= LOCATION ================= -->
+        <!-- ================= 5. RSVP PAGE (Screenshot 2) ================= -->
+        <section id="rsvp" class="section floral-section">
+            <p class="gold-caps">KINDLY REPLY</p>
+            <h2 class="rsvp-heading">WILL YOU <span>JOIN US</span></h2>
+            <p class="rsvp-desc">
+                It would mean so much to have you with us. Please let us know if you can join the celebration.
+            </p>
+
+            <div class="rsvp-arch-card">
+                <label class="rsvp-label">FULL NAME</label>
+                <input type="text" id="guest-name" class="rsvp-input" placeholder="Your Full Name">
+
+                <label class="rsvp-label">WILL YOU ATTEND?</label>
+                <div class="attend-row">
+                    <div class="attend-box active" id="attend-yes" onclick="selectAttend('yes')">
+                        Joyfully accepts
+                    </div>
+                    <div class="attend-box" id="attend-no" onclick="selectAttend('no')">
+                        Regretfully declines
+                    </div>
+                </div>
+
+                <label class="rsvp-label">NUMBER OF GUESTS</label>
+                <div class="guest-counter">
+                    <button type="button" onclick="changeGuests(-1)">−</button>
+                    <span id="guest-count">1</span>
+                    <button type="button" onclick="changeGuests(1)">+</button>
+                </div>
+
+                <button class="send-reply-btn" onclick="submitRSVP()">
+                    <i class="fa-regular fa-paper-plane"></i> SEND MY REPLY
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= 6. LOCATION ================= -->
         <section id="location" class="section floral-section">
             <p class="gold-caps">WHERE WE CELEBRATE</p>
             <h2 class="section-heading">THE VENUE</h2>
             <div class="ornament-line"><span></span><i>✦</i><span></span></div>
 
-            <div class="venue-card glass reveal">
+            <div class="venue-card">
                 <div class="icon-circle"><i class="fa-solid fa-location-dot"></i></div>
                 <p class="script-sub">Poruwa Ceremony & Reception</p>
                 <h3 class="venue-title">HOTEL RELIDIYA<br>PINNAWALA</h3>
@@ -194,49 +221,27 @@
                 </a>
             </div>
 
-            <div class="map-box reveal">
+            <div class="map-box">
                 <a href="https://maps.app.goo.gl/cwtexSa6PkuhqGra7" target="_blank" class="map-open-tag">
                     Open in Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
-                <iframe src="https://www.google.com/maps?q=Hotel+Relidiya+Pinnawala&output=embed" width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                <iframe src="https://www.google.com/maps?q=Hotel+Relidiya+Pinnawala&output=embed" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
             </div>
         </section>
 
+        <!-- Floating Audio Button -->
         <div class="audio-float" onclick="toggleMusic()">
             <i class="fa-solid fa-volume-high" id="audio-icon"></i>
         </div>
 
+        <!-- Bottom Nav -->
         <nav class="bottom-nav">
             <a href="#home" class="nav-link active"><i class="fa-solid fa-house"></i><span>HOME</span></a>
             <a href="#details" class="nav-link"><i class="fa-regular fa-calendar"></i><span>DETAILS</span></a>
-            <div class="nav-rsvp-btn" onclick="openRSVP()"><i class="fa-regular fa-envelope"></i></div>
+            <a href="#rsvp" class="nav-link nav-rsvp-center"><i class="fa-regular fa-envelope"></i></a>
             <a href="#gallery" class="nav-link"><i class="fa-regular fa-image"></i><span>GALLERY</span></a>
             <a href="#location" class="nav-link"><i class="fa-solid fa-location-dot"></i><span>LOCATION</span></a>
         </nav>
-    </div>
-
-    <!-- RSVP Modal -->
-    <div class="modal" id="rsvp-modal">
-        <div class="modal-card">
-            <h3 class="section-heading" style="font-size:1.2rem;">RSVP</h3>
-            <div class="short-gold-line"></div>
-            <p style="font-size:0.8rem; margin-bottom:10px; color:#666;">Will you join us?</p>
-            <input type="text" id="guest-name" placeholder="Your Name">
-            <select id="guest-attend">
-                <option value="Joyfully Accept">Joyfully Accept</option>
-                <option value="Regretfully Decline">Regretfully Decline</option>
-            </select>
-            <input type="number" id="guest-count" placeholder="No. of Guests" value="1" min="1">
-            <button onclick="submitRSVP()">SEND RSVP VIA WHATSAPP</button>
-        </div>
-    </div>
-
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-        <div class="lightbox-inner" onclick="event.stopPropagation()">
-            <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-            <img id="lightbox-img" src="" alt="Preview">
-        </div>
     </div>
 
     <audio id="bg-music" loop>
