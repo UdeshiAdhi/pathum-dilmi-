@@ -315,4 +315,103 @@ body {
 .dark-pill-btn {
     display: inline-block; margin-top: 16px;
     background: linear-gradient(135deg, var(--navy), #3a5068);
-    color: #fff; padding: 12px 26px; border-radius:
+    color: #fff; padding: 12px 26px; border-radius: 30px;
+    font-size: 0.72rem; letter-spacing: 2px; text-decoration: none;
+    box-shadow: 0 5px 15px rgba(38,56,73,0.3);
+    transition: transform 0.3s ease;
+}
+.dark-pill-btn:hover { transform: scale(1.05); }
+.map-box {
+    position: relative; border-radius: 16px; overflow: hidden;
+    border: 3px solid #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.1);
+    max-width: 410px; margin: 0 auto;
+}
+.map-open-tag {
+    position: absolute; top: 10px; left: 10px;
+    background: #fff; padding: 7px 14px; border-radius: 10px;
+    font-size: 0.75rem; font-weight: 600; color: #1a73e8;
+    text-decoration: none; z-index: 5;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+}
+
+/* ================= AUDIO & NAV ================= */
+.audio-float {
+    position: fixed; right: 18px; bottom: 88px;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy), #3a5068);
+    color: #fff; border: 2px solid var(--gold);
+    display: flex; justify-content: center; align-items: center;
+    cursor: pointer; z-index: 900;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+.audio-float:hover { transform: scale(1.1); }
+
+.bottom-nav {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 480px; height: 70px;
+    background: linear-gradient(180deg, #f8f6f1, #ece8df);
+    border-top: 1px solid rgba(201,162,75,0.3);
+    display: flex; justify-content: space-around; align-items: center;
+    z-index: 1000; box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+}
+.nav-link {
+    display: flex; flex-direction: column; align-items: center;
+    text-decoration: none; color: var(--navy);
+    font-size: 0.6rem; letter-spacing: 1px; gap: 4px; opacity: 0.75;
+    transition: 0.3s;
+}
+.nav-link.active, .nav-link:hover { opacity: 1; color: var(--gold); transform: translateY(-2px); }
+.nav-link i { font-size: 1.2rem; }
+.nav-rsvp-btn {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy), #3a5068);
+    color: #fff; display: flex; justify-content: center; align-items: center;
+    margin-top: -34px; border: 3px solid #f8f6f1;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+    font-size: 1.3rem; cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.nav-rsvp-btn:hover { transform: scale(1.08); }
+
+/* ================= MODAL & LIGHTBOX ================= */
+.modal {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6); z-index: 2000;
+    justify-content: center; align-items: center; padding: 20px;
+}
+.modal-card {
+    background: linear-gradient(180deg, #fff, #fdfaf3);
+    padding: 30px 24px; border-radius: 20px;
+    width: 100%; max-width: 360px; text-align: center;
+    border: 2px solid var(--gold);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+.modal-card input, .modal-card select {
+    width: 100%; padding: 12px; margin: 7px 0;
+    border: 1px solid #d8cfa8; border-radius: 10px;
+    font-family: inherit; background: #fffdf8;
+}
+.modal-card button {
+    background: linear-gradient(135deg, var(--navy), #3a5068);
+    color: #fff; border: none; padding: 12px 26px;
+    border-radius: 25px; margin-top: 12px; cursor: pointer;
+    letter-spacing: 1.5px; font-weight: 500;
+}
+
+.lightbox {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.92); z-index: 3000;
+    justify-content: center; align-items: center;
+    padding: 20px; cursor: zoom-out;
+}
+.lightbox img {
+    max-width: 95%; max-height: 88vh;
+    border-radius: 12px; border: 3px solid var(--gold);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    animation: zoomIn 0.3s ease;
+}
+@keyframes zoomIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
