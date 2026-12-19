@@ -15,13 +15,17 @@ function getGuestName() {
     return "Guest";
 }
 
-const guestName = getGuestName();
+const invitedGuestName = getGuestName();
 
-document.getElementById("seal-guest-name").innerText = `Dear ${guestName}`;
+// Display on Seal Screen & Home Card
+document.getElementById("seal-guest-name").innerText = `Dear ${invitedGuestName}`;
 document.querySelectorAll(".guest-name-display").forEach(el => {
-    el.innerText = `Dear ${guestName}`;
+    el.innerText = `Dear ${invitedGuestName}`;
 });
-document.getElementById("guest-name").value = guestName !== "Guest" ? guestName : "";
+
+// Pre-fill RSVP Name
+document.getElementById("guest-name").value =
+    invitedGuestName !== "Guest" ? invitedGuestName : "";
 
 // ======================================================
 // 2. SEAL BREAK & MUSIC
@@ -106,7 +110,7 @@ END:VCALENDAR`;
 }
 
 // ======================================================
-// 6. RSVP PAGE (Screenshot 2)
+// 6. RSVP PAGE + AUTO WHATSAPP GUEST MESSAGE
 // ======================================================
 let attendStatus = "Joyfully Accept";
 let guestCount = 1;
@@ -132,24 +136,65 @@ function changeGuests(delta) {
 }
 
 function submitRSVP() {
-    const name = document.getElementById("guest-name").value.trim();
+    const typedName = document.getElementById("guest-name").value.trim();
 
-    if (!name) {
+    if (!typedName) {
         alert("Please enter your full name");
         return;
     }
 
+    // URL එකෙන් ආපු නම සහ Form එකේ නම දෙකම යවනවා
     const message =
 `*Wedding RSVP - Pathum & Dilmi*%0A%0A` +
-`👤 Name: ${encodeURIComponent(name)}%0A` +
-`💌 Response: ${encodeURIComponent(attendStatus)}%0A` +
-`👥 Guests: ${guestCount}`;
+`💌 *Invited Guest:* ${encodeURIComponent(invitedGuestName)}%0A` +
+`👤 *Replied Name:* ${encodeURIComponent(typedName)}%0A` +
+`✅ *Response:* ${encodeURIComponent(attendStatus)}%0A` +
+`👥 *No. of Guests:* ${guestCount}`;
 
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
 }
 
 // ======================================================
-// 7. ACTIVE NAV HIGHLIGHT
+// 7. GALLERY LIGHTBOX (Photos 5 Only)
+// ======================================================
+const galleryImages = [
+    "gallery-2.jpg",
+    "gallery-4.jpg",
+    "gallery-5.jpg",
+    "gallery-6.jpg",
+    "gallery-7.jpg"
+];
+
+let currentIndex = 0;
+
+function openLightbox(index) {
+    currentIndex = index;
+    document.getElementById("lb-img").src = galleryImages[currentIndex];
+    document.getElementById("lightbox").classList.add("active");
+}
+
+function closeLightbox() {
+    document.getElementById("lightbox").classList.remove("active");
+}
+
+function changeSlide(dir) {
+    currentIndex = (currentIndex + dir + galleryImages.length) % galleryImages.length;
+    document.getElementById("lb-img").src = galleryImages[currentIndex];
+}
+
+document.getElementById("lightbox").addEventListener("click", (e) => {
+    if (e.target.id === "lightbox") closeLightbox();
+});
+
+document.addEventListener("keydown", (e) => {
+    if (!document.getElementById("lightbox").classList.contains("active")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowRight") changeSlide(1);
+    if (e.key === "ArrowLeft") changeSlide(-1);
+});
+
+// ======================================================
+// 8. ACTIVE NAV HIGHLIGHT
 // ======================================================
 const sections = document.querySelectorAll("section");
 const navLinks = document.querySelectorAll(".bottom-nav a[href^='#']");
