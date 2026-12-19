@@ -16,7 +16,7 @@ body {
     overflow-x: hidden;
 }
 
-/* ================= 1. ENVELOPE SEAL SCREEN (Screenshot 1) ================= */
+/* ================= 1. ENVELOPE SEAL SCREEN ================= */
 #seal-screen {
     position: fixed; inset: 0;
     background: linear-gradient(160deg, #f4f5f8 0%, #e6eaf0 50%, #eef1f6 100%);
@@ -27,7 +27,6 @@ body {
     transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-/* Embossed floral corner texture feel */
 .floral-corner {
     position: absolute; width: 180px; height: 180px;
     background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(220,225,235,0.4) 60%, transparent 75%);
@@ -41,7 +40,6 @@ body {
 .floral-corner.bottom-left { bottom: -60px; left: -60px; }
 .floral-corner.bottom-right { bottom: -60px; right: -60px; }
 
-/* Envelope Triangular Flaps */
 .envelope-flap-top {
     position: absolute; inset: 0;
     background: linear-gradient(180deg, #f7f8fb 0%, #eaedf3 100%);
@@ -90,7 +88,6 @@ body {
     color: var(--navy); margin-top: 14px;
 }
 
-/* White Embossed Wax Seal */
 .wax-seal-wrapper {
     margin: auto 0;
     cursor: pointer;
@@ -311,57 +308,126 @@ body {
     align-items: center; color: var(--navy); font-size: 0.75rem;
 }
 
-/* ================= 4. GALLERY (Screenshot 3 & 4 Exact Masonry) ================= */
-.gallery-masonry {
+/* ================= 4. ADVANCED GALLERY ================= */
+.adv-gallery {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
-    margin-top: 20px;
-    align-items: start;
+    margin-top: 22px;
 }
 
-.gallery-left, .gallery-right {
+.g-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.09);
+    cursor: pointer;
+    height: 170px;
+}
+
+.g-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.g-item.arch-shape {
+    border-radius: 110px 110px 16px 16px;
+    height: 220px;
+}
+
+.g-item.g-large {
+    grid-row: span 2;
+    height: 452px;
+    border-radius: 140px 140px 16px 16px;
+}
+
+.g-item.g-wide {
+    grid-column: span 2;
+    height: 180px;
+}
+
+.g-item.g-full {
+    grid-column: span 2;
+    height: 230px;
+    border-radius: 120px 120px 16px 16px;
+}
+
+.g-item:hover img {
+    transform: scale(1.08);
+}
+.g-item:hover {
+    border-color: var(--gold-soft);
+    box-shadow: 0 12px 28px rgba(179,146,70,0.25);
+}
+
+.g-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(39,57,74,0.45), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
     display: flex;
-    flex-direction: column;
-    gap: 12px;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 12px;
+    color: #fff;
+    font-size: 0.9rem;
+}
+.g-item:hover .g-overlay {
+    opacity: 1;
 }
 
-.gallery-arch-card {
-    border-radius: 150px 150px 14px 14px;
-    overflow: hidden;
-    border: 2px solid rgba(255,255,255,0.9);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.09);
+/* ================= LIGHTBOX ================= */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 22, 30, 0.94);
+    z-index: 5000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
-
-.gallery-arch-card img {
-    width: 100%;
-    height: 310px;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease;
+.lightbox.active {
+    display: flex;
 }
-
-.gallery-sq-card {
-    border-radius: 14px;
-    overflow: hidden;
-    border: 2px solid rgba(255,255,255,0.9);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.09);
+.lightbox img {
+    max-width: 92%;
+    max-height: 82vh;
+    border-radius: 12px;
+    border: 2px solid rgba(203,178,121,0.6);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    object-fit: contain;
 }
-
-.gallery-sq-card img {
-    width: 100%;
-    height: 145px;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease;
+.lb-close {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.8rem;
+    cursor: pointer;
 }
-
-.gallery-arch-card:hover img,
-.gallery-sq-card:hover img {
-    transform: scale(1.06);
+.lb-prev, .lb-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(203,178,121,0.5);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
 }
+.lb-prev { left: 14px; }
+.lb-next { right: 14px; }
 
-/* ================= 5. RSVP PAGE (Screenshot 2 Exact Style) ================= */
+/* ================= 5. RSVP PAGE ================= */
 .rsvp-heading {
     font-family: 'Cinzel', serif;
     font-size: 1.85rem;
