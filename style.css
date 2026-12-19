@@ -91,62 +91,135 @@ body {
 }
 @keyframes sway { 0% { margin-left: -18px; } 100% { margin-left: 18px; } }
 
-/* ================= 1. ENVELOPE DOOR SEAL SCREEN ================= */
+/* ================= 1. ENVELOPE SEAL SCREEN (SINGLE PHOTO) ================= */
 #seal-screen {
     position: fixed; inset: 0; z-index: 9999;
     display: flex; justify-content: center; align-items: center;
-    background: #e8e2d5; overflow: hidden;
+    background: #e8e2d5;
+    overflow: hidden;
     transition: opacity 0.9s ease;
 }
-.envelope-doors {
-    position: relative; width: 100%; height: 100vh;
-    max-width: 520px; margin: 0 auto;
-    overflow: hidden; perspective: 1400px;
-}
-.door {
-    position: absolute; top: 0; width: 50%; height: 100%;
-    background-image: url('envelope.jpg');
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    transition: transform 1.5s cubic-bezier(0.77, 0, 0.175, 1);
-    backface-visibility: hidden; z-index: 5;
-}
-.door.left {
-    left: 0; background-position: left center;
-    transform-origin: left center;
-    box-shadow: 3px 0 18px rgba(0,0,0,0.3);
-}
-.door.right {
-    right: 0; background-position: right center;
-    transform-origin: right center;
-    box-shadow: -3px 0 18px rgba(0,0,0,0.3);
-}
-.envelope-doors.open .door.left { transform: rotateY(-110deg); }
-.envelope-doors.open .door.right { transform: rotateY(110deg); }
 
-.envelope-inside {
-    position: absolute; inset: 0;
-    background: radial-gradient(circle, #3a3222 0%, #1c1b18 70%);
-    z-index: 2; display: flex; flex-direction: column;
-    justify-content: center; align-items: center; color: var(--gold-soft);
+.envelope-stage {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    max-width: 520px;
+    margin: 0 auto;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e8e2d5;
 }
 
+/* Single Envelope Photo (ලොකුවට, කැපෙන්නේ නැතුව) */
+.envelope-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 1.2s ease, opacity 1.2s ease;
+}
+
+/* When Seal Clicked: Envelope opens/zooms */
+.envelope-stage.opening .envelope-photo {
+    transform: scale(1.35);
+    opacity: 0;
+}
+
+/* Top Text Inside Envelope */
+.seal-top-text {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 8;
+    width: 88%;
+    pointer-events: none;
+    text-align: center;
+    transition: opacity 0.5s ease;
+}
+.invited-sub {
+    font-size: 0.64rem;
+    letter-spacing: 3.4px;
+    color: var(--gold-dark);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.seal-names {
+    font-family: 'Cinzel', serif;
+    font-size: 1.9rem;
+    color: var(--black);
+    font-weight: 600;
+    letter-spacing: 2px;
+    line-height: 1.15;
+    text-shadow: 0 2px 8px rgba(255,255,255,0.9);
+}
+.seal-names .amp {
+    display: block;
+    font-family: 'Great Vibes', cursive;
+    color: var(--gold-dark);
+    font-size: 1.65rem;
+    margin: -3px 0;
+}
+
+/* Bottom Text Inside Envelope */
+.seal-bottom-text {
+    position: absolute;
+    bottom: 7%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 8;
+    width: 88%;
+    pointer-events: none;
+    text-align: center;
+    transition: opacity 0.5s ease;
+}
+.dear-guest {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.85rem;
+    color: var(--gold-dark);
+    margin-bottom: 8px;
+    text-shadow: 0 1px 5px rgba(255,255,255,0.95);
+}
+.tap-text {
+    font-size: 0.64rem;
+    letter-spacing: 3px;
+    color: var(--black);
+    font-weight: 600;
+    animation: pulseTap 2s infinite;
+}
+@keyframes pulseTap { 0%,100%{opacity:.55} 50%{opacity:1} }
+
+/* Center Wax Seal Button */
 .wax-seal-wrapper {
-    position: absolute; top: 50%; left: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
     transform: translate(-50%, -50%);
-    z-index: 10; cursor: pointer;
-    transition: all 0.5s ease; text-align: center;
+    z-index: 10;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    text-align: center;
 }
-.wax-seal-wrapper:hover { transform: translate(-50%, -50%) scale(1.08); }
+.wax-seal-wrapper:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+}
 .wax-seal-wrapper.hide-seal {
-    opacity: 0; transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
     pointer-events: none;
 }
 .wax-seal {
-    width: 96px; height: 96px; border-radius: 50%;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #f7e8b8 0%, #c9a227 55%, #7a5c0d 100%);
     box-shadow: 0 10px 25px rgba(0,0,0,0.45), 0 0 0 4px rgba(255,245,210,0.45), inset 0 0 12px rgba(60,40,0,0.5);
-    display: flex; justify-content: center; align-items: center; padding: 8px;
+    display: flex; justify-content: center; align-items: center;
+    padding: 7px;
     animation: sealPulse 2.2s infinite;
 }
 .wax-seal-inner {
@@ -155,31 +228,15 @@ body {
     box-shadow: inset 2px 2px 5px rgba(90,65,10,0.6), inset -2px -2px 5px rgba(255,245,200,0.6);
     display: flex; justify-content: center; align-items: center;
 }
-.wax-seal-inner i { font-size: 1.9rem; color: #4a3808; text-shadow: 1px 1px 1px rgba(255,240,190,0.6); }
-
+.wax-seal-inner i {
+    font-size: 1.75rem;
+    color: #4a3808;
+    text-shadow: 1px 1px 1px rgba(255,240,190,0.6);
+}
 @keyframes sealPulse {
     0%, 100% { box-shadow: 0 10px 25px rgba(0,0,0,0.45), 0 0 0 4px rgba(255,245,210,0.45), 0 0 22px rgba(232,201,106,0.8); }
     50% { box-shadow: 0 10px 28px rgba(0,0,0,0.55), 0 0 0 7px rgba(255,245,210,0.65), 0 0 36px rgba(232,201,106,1); }
 }
-
-.seal-top-text {
-    position: absolute; top: 7%; left: 50%; transform: translateX(-50%);
-    z-index: 8; width: 90%; pointer-events: none;
-    text-shadow: 0 2px 6px rgba(255,255,255,0.9);
-    transition: opacity 0.4s;
-}
-.invited-sub { font-size: 0.65rem; letter-spacing: 3.5px; color: var(--gold-dark); font-weight: 600; margin-bottom: 8px; }
-.seal-names { font-family: 'Cinzel', serif; font-size: 1.9rem; color: var(--black); font-weight: 600; letter-spacing: 2px; line-height: 1.15; }
-.seal-names .amp { display: block; font-family: 'Great Vibes', cursive; color: var(--gold-dark); font-size: 1.6rem; margin: -2px 0; }
-
-.seal-bottom-text {
-    position: absolute; bottom: 6%; left: 50%; transform: translateX(-50%);
-    z-index: 8; width: 90%; pointer-events: none;
-    transition: opacity 0.4s;
-}
-.dear-guest { font-family: 'Great Vibes', cursive; font-size: 1.85rem; color: var(--gold-dark); margin-bottom: 8px; text-shadow: 0 1px 4px rgba(255,255,255,0.95); }
-.tap-text { font-size: 0.65rem; letter-spacing: 3px; color: var(--black); font-weight: 600; animation: pulseTap 2s infinite; }
-@keyframes pulseTap { 0%,100%{opacity:.55} 50%{opacity:1} }
 
 /* ================= MAIN APP ================= */
 .app-container {
