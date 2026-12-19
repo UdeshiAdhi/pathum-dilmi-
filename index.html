@@ -11,10 +11,9 @@
 </head>
 <body>
 
-    <!-- ================= 1. SEAL SCREEN ================= -->
+    <!-- SEAL SCREEN -->
     <div id="seal-screen">
         <div class="envelope-flap"></div>
-
         <div class="seal-top">
             <p class="invited-sub">YOU ARE INVITED TO THE WEDDING OF</p>
             <h1 class="seal-names">
@@ -24,86 +23,55 @@
             </h1>
             <p class="seal-date">11 . 03 . 2027</p>
         </div>
-
         <div class="wax-seal-wrapper" onclick="openInvitation()">
-            <div class="wax-seal">
-                <i class="fa-solid fa-leaf"></i>
-            </div>
+            <div class="wax-seal"><i class="fa-solid fa-leaf"></i></div>
         </div>
-
         <div class="seal-bottom">
             <p class="dear-guest" id="seal-guest-name">Dear Guest</p>
             <p class="tap-text" onclick="openInvitation()">TAP TO BREAK THE SEAL</p>
         </div>
     </div>
 
-    <!-- ================= MAIN APP ================= -->
+    <!-- MAIN APP -->
     <div id="app" class="app-container">
-
         <header class="top-header">
             <span class="logo-v">P</span><span class="logo-amp">&</span><span class="logo-v">D</span>
         </header>
 
-        <!-- ================= 2. HOME ================= -->
+        <!-- HOME -->
         <section id="home" class="section floral-section">
             <div class="hero-arch-card">
-                <img src="images/hero.jpg" alt="Pathum & Dilmi">
+                <img src="hero.jpg" alt="Pathum & Dilmi">
             </div>
-
             <div class="invite-paper-card">
                 <p class="dear-guest guest-name-display">Dear Guest</p>
                 <p class="together-with">TOGETHER WITH THEIR<br>FAMILIES</p>
-
                 <h2 class="couple-name">DILMI</h2>
                 <p class="relation-label">DAUGHTER OF</p>
                 <p class="parents-text">Mr. & Mrs. Samarakoon</p>
-
                 <p class="and-script">and</p>
-
                 <h2 class="couple-name">PATHUM</h2>
                 <p class="relation-label">SON OF</p>
                 <p class="parents-text">Mr. & Mrs. Adhikari</p>
-
                 <p class="joyfully-text">joyfully invite you to<br>celebrate their marriage</p>
-
                 <div class="ornament-line"><span></span><i>◇</i><span></span></div>
-
                 <p class="wedding-date-full">THURSDAY, 11 MARCH 2027</p>
                 <p class="wedding-venue-mini">10:21 AM · HOTEL RELIDIYA<br>PINNAWALA</p>
             </div>
         </section>
 
-        <!-- ================= 3. DETAILS & COUNTDOWN ================= -->
+        <!-- DETAILS -->
         <section id="details" class="section floral-section">
             <div class="countdown-card">
                 <p class="script-we">We are getting</p>
                 <h3 class="married-heading">MARRIED</h3>
-
                 <div class="ornament-line"><span></span><i>✦</i><span></span></div>
-
                 <div class="timer-grid">
-                    <div class="timer-box">
-                        <div class="timer-num" id="days">00</div>
-                        <div class="timer-line"></div>
-                        <div class="timer-label">DAYS</div>
-                    </div>
-                    <div class="timer-box">
-                        <div class="timer-num" id="hours">00</div>
-                        <div class="timer-line"></div>
-                        <div class="timer-label">HOURS</div>
-                    </div>
-                    <div class="timer-box">
-                        <div class="timer-num" id="minutes">00</div>
-                        <div class="timer-line"></div>
-                        <div class="timer-label">MINUTES</div>
-                    </div>
-                    <div class="timer-box">
-                        <div class="timer-num" id="seconds">00</div>
-                        <div class="timer-line"></div>
-                        <div class="timer-label">SECONDS</div>
-                    </div>
+                    <div class="timer-box"><div class="timer-num" id="days">00</div><div class="timer-line"></div><div class="timer-label">DAYS</div></div>
+                    <div class="timer-box"><div class="timer-num" id="hours">00</div><div class="timer-line"></div><div class="timer-label">HOURS</div></div>
+                    <div class="timer-box"><div class="timer-num" id="minutes">00</div><div class="timer-line"></div><div class="timer-label">MINUTES</div></div>
+                    <div class="timer-box"><div class="timer-num" id="seconds">00</div><div class="timer-line"></div><div class="timer-label">SECONDS</div></div>
                 </div>
-
                 <p class="until-date">UNTIL THURSDAY, 11 MARCH 2027</p>
             </div>
 
@@ -111,7 +79,6 @@
             <h2 class="section-heading">THE CELEBRATION</h2>
             <div class="ornament-line"><span></span><i>✦</i><span></span></div>
 
-            <!-- Poruwa Ceremony -->
             <div class="arch-event-card">
                 <div class="icon-circle"><i class="fa-solid fa-ring"></i></div>
                 <h3 class="event-name">PORUWA CEREMONY</h3>
@@ -120,7 +87,6 @@
                 <p class="event-place">Hotel Relidiya, Pinnawala</p>
             </div>
 
-            <!-- Reception -->
             <div class="arch-event-card">
                 <div class="icon-circle"><i class="fa-solid fa-champagne-glasses"></i></div>
                 <h3 class="event-name">RECEPTION BEGINS</h3>
@@ -132,16 +98,13 @@
             <a href="#" class="save-date-bar" onclick="addToCalendar(event)">
                 <div class="save-left">
                     <div class="save-icon-circle"><i class="fa-regular fa-calendar-check"></i></div>
-                    <div>
-                        <div class="save-title">Save Our Date</div>
-                        <div class="save-sub">Add the wedding to your calendar</div>
-                    </div>
+                    <div><div class="save-title">Save Our Date</div><div class="save-sub">Add the wedding to your calendar</div></div>
                 </div>
                 <div class="save-arrow"><i class="fa-solid fa-chevron-right"></i></div>
             </a>
         </section>
 
-        <!-- ================= 4. GALLERY ================= -->
+        <!-- GALLERY (හැම photo එකක්ම root එකෙන්) -->
         <section id="gallery" class="section floral-section">
             <p class="gold-caps">MOMENTS WE TREASURE</p>
             <h2 class="section-heading">PHOTO GALLERY</h2>
@@ -149,19 +112,20 @@
 
             <div class="gallery-layout">
                 <div class="gallery-col">
-                    <div class="gallery-card arch-top"><img src="images/gallery-1.jpg" alt="Photo 1"></div>
-                    <div class="gallery-card arch-top"><img src="images/gallery-4.jpg" alt="Photo 4"></div>
+                    <div class="gallery-card arch-top"><img src="gallery-1.jpg" alt="Photo 1"></div>
+                    <div class="gallery-card arch-top"><img src="gallery-4.jpg" alt="Photo 4"></div>
                 </div>
                 <div class="gallery-col">
-                    <div class="gallery-card"><img src="images/gallery-2.jpg" alt="Photo 2"></div>
-                    <div class="gallery-card"><img src="images/gallery-3.jpg" alt="Photo 3"></div>
-                    <div class="gallery-card"><img src="images/gallery-5.jpg" alt="Photo 5"></div>
-                    <div class="gallery-card"><img src="images/gallery-6.jpg" alt="Photo 6"></div>
+                    <div class="gallery-card"><img src="gallery-2.jpg" alt="Photo 2"></div>
+                    <div class="gallery-card"><img src="gallery-3.jpg" alt="Photo 3"></div>
+                    <div class="gallery-card"><img src="gallery-5.jpg" alt="Photo 5"></div>
+                    <div class="gallery-card"><img src="gallery-6.jpg" alt="Photo 6"></div>
+                    <div class="gallery-card"><img src="gallery-7.jpg" alt="Photo 7"></div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= 5. LOCATION ================= -->
+        <!-- LOCATION -->
         <section id="location" class="section floral-section">
             <p class="gold-caps">WHERE WE CELEBRATE</p>
             <h2 class="section-heading">THE VENUE</h2>
