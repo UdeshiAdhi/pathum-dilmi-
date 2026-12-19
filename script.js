@@ -1,5 +1,5 @@
-// ============ CONFIG ============
-const WHATSAPP_NUMBER = "94717893590";
+// ============ CONFIG - RSVP WhatsApp Number (0719085817) ============
+const WHATSAPP_NUMBER = "94719085817";
 
 // ============ 1. URL GUEST NAME ============
 function getGuestName() {
@@ -130,7 +130,7 @@ END:VCALENDAR`;
     a.click();
 }
 
-// ============ 7. RSVP ============
+// ============ 7. RSVP -> WHATSAPP (0719085817) ============
 let attendStatus = "Joyfully Accept";
 let guestCount = 1;
 
