@@ -11,8 +11,9 @@
 </head>
 <body>
 
-    <!-- Floating Petals -->
+    <!-- Floating Petals & Sparkles -->
     <div class="petals-container" id="petals"></div>
+    <div class="sparkles-container" id="sparkles"></div>
 
     <!-- ================= SEAL SCREEN ================= -->
     <div id="seal-screen">
@@ -34,6 +35,7 @@
                 <i class="fa-solid fa-leaf"></i>
             </div>
             <div class="seal-ring"></div>
+            <div class="seal-ring delay"></div>
         </div>
 
         <div class="seal-bottom">
@@ -51,27 +53,30 @@
                 <span class="logo-amp">&</span>
                 <span class="logo-v">D</span>
             </div>
+            <div class="header-line"></div>
         </header>
 
         <!-- ================= HOME ================= -->
         <section id="home" class="section floral-section">
             <div class="hero-arch-card reveal">
-                <img src="hero.jpg" alt="Pathum & Dilmi" class="hero-img" onclick="openLightbox(this.src)">
-                <div class="photo-shine"></div>
+                <div class="hero-frame">
+                    <img src="hero.jpg" alt="Pathum & Dilmi" class="hero-img" onclick="openLightbox(this.src)">
+                    <div class="photo-shine"></div>
+                </div>
             </div>
 
-            <div class="invite-paper-card reveal">
+            <div class="invite-paper-card glass reveal">
                 <p class="dear-guest guest-name-display">Dear Guest</p>
                 <div class="gold-badge">WEDDING INVITATION</div>
                 <p class="together-with">TOGETHER WITH THEIR<br>FAMILIES</p>
 
-                <h2 class="couple-name">DILMI</h2>
+                <h2 class="couple-name gradient-text">DILMI</h2>
                 <p class="relation-label">DAUGHTER OF</p>
                 <p class="parents-text">Mr. & Mrs. Samarakoon</p>
 
                 <div class="heart-divider">❤</div>
 
-                <h2 class="couple-name">PATHUM</h2>
+                <h2 class="couple-name gradient-text">PATHUM</h2>
                 <p class="relation-label">SON OF</p>
                 <p class="parents-text">Mr. & Mrs. Adhikari</p>
 
@@ -88,7 +93,7 @@
 
         <!-- ================= DETAILS ================= -->
         <section id="details" class="section floral-section">
-            <div class="countdown-card reveal">
+            <div class="countdown-card glass reveal">
                 <p class="script-we">We are getting</p>
                 <h3 class="married-heading">MARRIED</h3>
                 <div class="ornament-line"><span></span><i>✦</i><span></span></div>
@@ -105,7 +110,7 @@
             <h2 class="section-heading">THE CELEBRATION</h2>
             <div class="ornament-line"><span></span><i>✦</i><span></span></div>
 
-            <div class="arch-event-card reveal">
+            <div class="arch-event-card glass reveal">
                 <div class="icon-circle"><i class="fa-solid fa-ring"></i></div>
                 <h3 class="event-name">PORUWA CEREMONY</h3>
                 <p class="event-time">10:21 AM</p>
@@ -113,7 +118,7 @@
                 <p class="event-place">Hotel Relidiya, Pinnawala</p>
             </div>
 
-            <div class="arch-event-card reveal">
+            <div class="arch-event-card glass reveal">
                 <div class="icon-circle"><i class="fa-solid fa-champagne-glasses"></i></div>
                 <h3 class="event-name">RECEPTION BEGINS</h3>
                 <p class="event-time">12:30 PM</p>
@@ -121,7 +126,7 @@
                 <p class="event-place">Hotel Relidiya, Pinnawala</p>
             </div>
 
-            <a href="#" class="save-date-bar reveal" onclick="addToCalendar(event)">
+            <a href="#" class="save-date-bar glass reveal" onclick="addToCalendar(event)">
                 <div class="save-left">
                     <div class="save-icon-circle"><i class="fa-regular fa-calendar-check"></i></div>
                     <div><div class="save-title">Save Our Date</div><div class="save-sub">Add the wedding to your calendar</div></div>
@@ -130,21 +135,46 @@
             </a>
         </section>
 
-        <!-- ================= GALLERY (NO CROPPING) ================= -->
+        <!-- ================= GALLERY (COMPACT, FULL PHOTO, NO CROP) ================= -->
         <section id="gallery" class="section floral-section">
             <p class="gold-caps">MOMENTS WE TREASURE</p>
             <h2 class="section-heading">PHOTO GALLERY</h2>
             <div class="ornament-line"><span></span><i>✦</i><span></span></div>
+            <p class="gallery-hint">Tap a photo to view full size</p>
 
-            <div class="gallery-masonry">
-                <div class="gallery-item reveal"><img src="gallery-1.jpg" alt="Photo 1" onclick="openLightbox(this.src)"></div>
-                <div class="gallery-item reveal"><img src="gallery-2.jpg" alt="Photo 2" onclick="openLightbox(this.src)"></div>
-                <div class="gallery-item reveal"><img src="gallery-3.jpg" alt="Photo 3" onclick="openLightbox(this.src)"></div>
-                <div class="gallery-item reveal"><img src="gallery-4.jpg" alt="Photo 4" onclick="openLightbox(this.src)"></div>
-                <div class="gallery-item reveal"><img src="gallery-5.jpg" alt="Photo 5" onclick="openLightbox(this.src)"></div>
-                <div class="gallery-item reveal"><img src="gallery-6.jpg" alt="Photo 6" onclick="openLightbox(this.src)"></div>
-                <div class="gallery-item reveal"><img src="gallery-7.jpg" alt="Photo 7" onclick="openLightbox(this.src)"></div>
-                <div class="gallery-item reveal"><img src="hero.jpg" alt="Photo 8" onclick="openLightbox(this.src)"></div>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal" onclick="openLightbox('gallery-1.jpg')">
+                    <img src="gallery-1.jpg" alt="Photo 1">
+                    <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox('gallery-2.jpg')">
+                    <img src="gallery-2.jpg" alt="Photo 2">
+                    <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox('gallery-3.jpg')">
+                    <img src="gallery-3.jpg" alt="Photo 3">
+                    <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox('gallery-4.jpg')">
+                    <img src="gallery-4.jpg" alt="Photo 4">
+                    <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox('gallery-5.jpg')">
+                    <img src="gallery-5.jpg" alt="Photo 5">
+                    <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox('gallery-6.jpg')">
+                    <img src="gallery-6.jpg" alt="Photo 6">
+                    <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox('gallery-7.jpg')">
+                    <img src="gallery-7.jpg" alt="Photo 7">
+                    <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox('hero.jpg')">
+                    <img src="hero.jpg" alt="Photo 8">
+                    <div class="gallery-overlay"><i class="fa-solid fa-expand"></i></div>
+                </div>
             </div>
         </section>
 
@@ -154,7 +184,7 @@
             <h2 class="section-heading">THE VENUE</h2>
             <div class="ornament-line"><span></span><i>✦</i><span></span></div>
 
-            <div class="venue-card reveal">
+            <div class="venue-card glass reveal">
                 <div class="icon-circle"><i class="fa-solid fa-location-dot"></i></div>
                 <p class="script-sub">Poruwa Ceremony & Reception</p>
                 <h3 class="venue-title">HOTEL RELIDIYA<br>PINNAWALA</h3>
@@ -203,7 +233,10 @@
 
     <!-- Lightbox -->
     <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-        <img id="lightbox-img" src="" alt="Preview">
+        <div class="lightbox-inner" onclick="event.stopPropagation()">
+            <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+            <img id="lightbox-img" src="" alt="Preview">
+        </div>
     </div>
 
     <audio id="bg-music" loop>
