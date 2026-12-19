@@ -122,27 +122,24 @@ window.addEventListener("scroll", () => {
 });
 
 // ======================================================
-// 8. SCROLL REVEAL ANIMATION
+// 8. SCROLL REVEAL
 // ======================================================
 function initReveal() {
     const reveals = document.querySelectorAll(".reveal");
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("active");
-            }
+            if (entry.isIntersecting) entry.target.classList.add("active");
         });
     }, { threshold: 0.12 });
     reveals.forEach(el => observer.observe(el));
 }
 
 // ======================================================
-// 9. LIGHTBOX FOR PHOTOS
+// 9. LIGHTBOX
 // ======================================================
 function openLightbox(src) {
     const lb = document.getElementById("lightbox");
-    const img = document.getElementById("lightbox-img");
-    img.src = src;
+    document.getElementById("lightbox-img").src = src;
     lb.style.display = "flex";
 }
 function closeLightbox() {
@@ -150,20 +147,33 @@ function closeLightbox() {
 }
 
 // ======================================================
-// 10. FLOATING PETALS
+// 10. PETALS & SPARKLES
 // ======================================================
 function createPetals() {
     const container = document.getElementById("petals");
-    for (let i = 0; i < 18; i++) {
-        const petal = document.createElement("div");
-        petal.className = "petal";
-        petal.style.left = Math.random() * 100 + "vw";
-        petal.style.animationDuration = (6 + Math.random() * 8) + "s";
-        petal.style.animationDelay = (Math.random() * 6) + "s";
-        petal.style.width = (8 + Math.random() * 8) + "px";
-        petal.style.height = petal.style.width;
-        petal.style.opacity = 0.3 + Math.random() * 0.4;
-        container.appendChild(petal);
+    for (let i = 0; i < 16; i++) {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.animationDuration = (7 + Math.random() * 8) + "s";
+        p.style.animationDelay = (Math.random() * 6) + "s";
+        p.style.width = (7 + Math.random() * 7) + "px";
+        p.style.height = p.style.width;
+        p.style.opacity = 0.25 + Math.random() * 0.35;
+        container.appendChild(p);
+    }
+}
+function createSparkles() {
+    const container = document.getElementById("sparkles");
+    for (let i = 0; i < 25; i++) {
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.top = Math.random() * 100 + "vh";
+        s.style.animationDelay = (Math.random() * 3) + "s";
+        s.style.animationDuration = (2 + Math.random() * 3) + "s";
+        container.appendChild(s);
     }
 }
 createPetals();
+createSparkles();
